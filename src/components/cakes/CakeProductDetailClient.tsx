@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -19,9 +19,24 @@ import { CAKE_PRODUCTS } from "@/data/cakes";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
 import { formatPrice } from "@/lib/format";
 import { CakesNavbar } from "@/components/cakes/CakesNavbar";
+import { RecentlyViewedSection } from "@/components/shared/RecentlyViewedSection";
+import { AlphaXFooter } from "@/components/shared/AlphaXFooter";
 
 export function CakeProductDetailClient({ product }: { product: CakeProduct }) {
-  const { addToCart, toggleWishlist, isWishlisted, openDrawer } = useEcommerceStore();
+  const { addToCart, toggleWishlist, isWishlisted, openDrawer, trackRecentlyViewed } =
+    useEcommerceStore();
+
+  useEffect(() => {
+    trackRecentlyViewed({
+      storeId: "cakes",
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0],
+      price: product.price,
+      category: product.category,
+    });
+  }, [product, trackRecentlyViewed]);
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -320,6 +335,13 @@ export function CakeProductDetailClient({ product }: { product: CakeProduct }) {
           </div>
         </section>
       </main>
+      <RecentlyViewedSection
+        storeId="cakes"
+        excludeProductId={product.id}
+        headingClass="font-[var(--font-playfair)] text-2xl font-semibold"
+        cardClass="rounded-2xl border border-[#D9A5A5]/35 bg-white/75 p-3"
+      />
+      <AlphaXFooter storeName="The Velvet Oven" className="bg-[#482C24] text-[#FFF8F0]" />
     </div>
   );
 }

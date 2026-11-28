@@ -48,7 +48,7 @@ export function GiftHamperBuilder() {
   const handleAddHamper = () => {
     addToCart({
       storeId: "gifts",
-      productId: `custom-hamper-${Date.now()}`,
+      productId: `custom-hamper-${boxId}-${wrapId}`,
       slug: "lavender-keepsake-luxe-hamper",
       name: `Custom ${selectedBox.name}`,
       image: "/images/gifts/gift-hamper.jpg",

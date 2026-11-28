@@ -3,26 +3,27 @@
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
+import { DemoToolbar } from "@/components/shared/DemoToolbar";
 
 export function SilksNavbar() {
   const { carts, wishlists, openDrawer } = useEcommerceStore();
-  const cartCount = carts.silks.reduce((sum, item) => sum + item.quantity, 0);
-  const wishlistCount = wishlists.silks.length;
+  const cartCount = (carts.silks || []).reduce((sum, item) => sum + item.quantity, 0);
+  const wishlistCount = (wishlists.silks || []).length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#B08D57]/30 bg-[#FAF6ED]/92 backdrop-blur-md text-[#292524] font-[var(--font-manrope)]">
+    <header className="sticky top-0 z-40 border-b border-[#B08D57]/30 bg-[#FAF6ED]/95 backdrop-blur-md text-[#292524] font-[var(--font-manrope)]">
+      <DemoToolbar currentStore="silks" />
       <div className="bg-[#651C32] text-[#FAF6ED] text-[11px] py-1.5 px-4 text-center tracking-[0.16em] uppercase">
-        Silk Mark Certified Handlooms • Insured Express Worldwide Shipping
+        Silk Mark Certified Handlooms • Insured Express Worldwide Shipping (Demo)
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#B08D57]/40 px-3 py-1 text-xs font-medium text-[#651C32] hover:bg-[#B08D57]/15 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#B08D57]/40 px-3 py-1 text-xs font-medium text-[#651C32] sm:hidden"
           >
             <ArrowLeft className="h-3 w-3" />
-            <span className="hidden sm:inline">AlphaX</span>
           </Link>
 
           <Link href="/silks">

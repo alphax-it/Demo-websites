@@ -3,29 +3,30 @@
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
+import { DemoToolbar } from "@/components/shared/DemoToolbar";
 
 export function CakesNavbar() {
   const { carts, wishlists, openDrawer } = useEcommerceStore();
-  const cartCount = carts.cakes.reduce((sum, item) => sum + item.quantity, 0);
-  const wishlistCount = wishlists.cakes.length;
+  const cartCount = (carts.cakes || []).reduce((sum, item) => sum + item.quantity, 0);
+  const wishlistCount = (wishlists.cakes || []).length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D9A5A5]/30 bg-[#FFF8F0]/90 backdrop-blur-md text-[#482C24] font-[var(--font-dm-sans)]">
+    <header className="sticky top-0 z-40 border-b border-[#D9A5A5]/30 bg-[#FFF8F0]/95 backdrop-blur-md text-[#482C24] font-[var(--font-dm-sans)]">
+      <DemoToolbar currentStore="cakes" />
       <div className="bg-[#482C24] text-[#FFF8F0] text-[11px] py-1.5 px-4 text-center tracking-wide">
-        Handcrafted daily in small batches • Complimentary chilled delivery on orders above ₹2,000
+        Handcrafted daily in small batches • Complimentary chilled delivery on orders above ₹2,000 (Demo)
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#482C24]/15 bg-[#EDE0D4]/60 px-3 py-1 text-xs font-medium text-[#482C24] hover:bg-[#EDE0D4] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#482C24]/15 bg-[#EDE0D4]/60 px-3 py-1 text-xs font-medium text-[#482C24] hover:bg-[#EDE0D4] transition-colors sm:hidden"
           >
             <ArrowLeft className="h-3 w-3" />
-            <span className="hidden sm:inline">AlphaX</span>
           </Link>
 
-          <Link href="/cakes" className="group">
+          <Link href="/cakes">
             <span className="font-[var(--font-playfair)] text-2xl font-semibold tracking-tight text-[#482C24]">
               The Velvet Oven
             </span>

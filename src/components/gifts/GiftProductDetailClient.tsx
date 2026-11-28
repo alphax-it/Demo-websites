@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,9 +18,24 @@ import { GIFT_PRODUCTS, WRAPPING_STYLES } from "@/data/gifts";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
 import { formatPrice } from "@/lib/format";
 import { GiftsNavbar } from "@/components/gifts/GiftsNavbar";
+import { RecentlyViewedSection } from "@/components/shared/RecentlyViewedSection";
+import { AlphaXFooter } from "@/components/shared/AlphaXFooter";
 
 export function GiftProductDetailClient({ product }: { product: GiftProduct }) {
-  const { addToCart, toggleWishlist, isWishlisted, openDrawer } = useEcommerceStore();
+  const { addToCart, toggleWishlist, isWishlisted, openDrawer, trackRecentlyViewed } =
+    useEcommerceStore();
+
+  useEffect(() => {
+    trackRecentlyViewed({
+      storeId: "gifts",
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0],
+      price: product.price,
+      category: product.category,
+    });
+  }, [product, trackRecentlyViewed]);
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [customText, setCustomText] = useState("");
@@ -326,6 +341,13 @@ export function GiftProductDetailClient({ product }: { product: GiftProduct }) {
           </div>
         </section>
       </main>
+      <RecentlyViewedSection
+        storeId="gifts"
+        excludeProductId={product.id}
+        headingClass="font-[var(--font-fraunces)] text-2xl font-semibold"
+        cardClass="rounded-2xl border border-[#EBC5B5]/50 bg-white p-3"
+      />
+      <AlphaXFooter storeName="The Gift Story" className="bg-[#49354F] text-[#FFFCF7]" />
     </div>
   );
 }

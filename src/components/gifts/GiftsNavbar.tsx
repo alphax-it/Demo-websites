@@ -3,26 +3,27 @@
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
+import { DemoToolbar } from "@/components/shared/DemoToolbar";
 
 export function GiftsNavbar() {
   const { carts, wishlists, openDrawer } = useEcommerceStore();
-  const cartCount = carts.gifts.reduce((sum, item) => sum + item.quantity, 0);
-  const wishlistCount = wishlists.gifts.length;
+  const cartCount = (carts.gifts || []).reduce((sum, item) => sum + item.quantity, 0);
+  const wishlistCount = (wishlists.gifts || []).length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EBC5B5]/50 bg-[#FFFCF7]/92 backdrop-blur-md text-[#49354F] font-[var(--font-jakarta)]">
+    <header className="sticky top-0 z-40 border-b border-[#EBC5B5]/50 bg-[#FFFCF7]/95 backdrop-blur-md text-[#49354F] font-[var(--font-jakarta)]">
+      <DemoToolbar currentStore="gifts" />
       <div className="bg-[#49354F] text-[#FFFCF7] text-[11px] py-1.5 px-4 text-center tracking-wide">
-        Complimentary wax-sealed greeting card & ribbon wrapping with every order
+        Complimentary wax-sealed greeting card &amp; ribbon wrapping with every order (Demo)
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#49354F]/15 bg-[#E9E2F5]/60 px-3 py-1 text-xs font-medium text-[#49354F] hover:bg-[#E9E2F5] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#49354F]/15 bg-[#E9E2F5]/60 px-3 py-1 text-xs font-medium text-[#49354F] sm:hidden"
           >
             <ArrowLeft className="h-3 w-3" />
-            <span className="hidden sm:inline">AlphaX</span>
           </Link>
 
           <Link href="/gifts">

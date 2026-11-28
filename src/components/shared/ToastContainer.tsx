@@ -3,12 +3,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
+import type { StoreId } from "@/types/store";
 
-const STORE_TOAST_THEMES = {
+const STORE_TOAST_THEMES: Record<StoreId | "alphax", string> = {
   alphax: "bg-neutral-950 text-white border-neutral-800",
   cakes: "bg-[#482C24] text-[#FFF8F0] border-[#D9A5A5]/40",
   silks: "bg-[#651C32] text-[#FAF6ED] border-[#B08D57]/50",
   gifts: "bg-[#49354F] text-[#FFFCF7] border-[#E9E2F5]/30",
+  furniture: "bg-[#604638] text-[#FAF8F4] border-[#E8DFD1]/30",
+  jewellery: "bg-[#123C32] text-[#FAF7F0] border-[#C5A46D]/40",
+  electronics: "bg-[#181818] text-white border-[#3158D4]/50",
+  sports: "bg-[#171717] text-[#F5F4EF] border-[#C95C28]/50",
 };
 
 export function ToastContainer() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,9 +17,24 @@ import { SILK_PRODUCTS } from "@/data/silks";
 import { useEcommerceStore } from "@/store/useEcommerceStore";
 import { formatPrice } from "@/lib/format";
 import { SilksNavbar } from "@/components/silks/SilksNavbar";
+import { RecentlyViewedSection } from "@/components/shared/RecentlyViewedSection";
+import { AlphaXFooter } from "@/components/shared/AlphaXFooter";
 
 export function SilkProductDetailClient({ product }: { product: SilkProduct }) {
-  const { addToCart, toggleWishlist, isWishlisted, openDrawer } = useEcommerceStore();
+  const { addToCart, toggleWishlist, isWishlisted, openDrawer, trackRecentlyViewed } =
+    useEcommerceStore();
+
+  useEffect(() => {
+    trackRecentlyViewed({
+      storeId: "silks",
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0],
+      price: product.price,
+      category: product.category,
+    });
+  }, [product, trackRecentlyViewed]);
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -247,6 +262,13 @@ export function SilkProductDetailClient({ product }: { product: SilkProduct }) {
           </div>
         </section>
       </main>
+      <RecentlyViewedSection
+        storeId="silks"
+        excludeProductId={product.id}
+        headingClass="font-[var(--font-cormorant)] text-3xl font-semibold text-[#651C32]"
+        cardClass="rounded-2xl border border-[#B08D57]/30 bg-white/80 p-3"
+      />
+      <AlphaXFooter storeName="Thanga Weaves" className="bg-[#651C32] text-[#FAF6ED]" />
     </div>
   );
 }
